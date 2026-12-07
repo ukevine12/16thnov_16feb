@@ -1,5 +1,6 @@
 
 import type { Movie } from "@/types/movie";
+import FavoriteButton from "@/components/FavoriteButton";
 
 interface MovieRecommendationsProps {
   movies: Movie[];
@@ -18,16 +19,24 @@ export default function MovieRecommendations({
       <div className="movie-list">
         {movies.slice(3, 9).map((movie) => (
           <div className="movie-card" key={movie.id}>
-            {movie.poster_path ? (
-              <img
-                src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                alt={movie.title}
-              />
-            ) : (
-              <div className="poster-placeholder">
-                No poster available
+            
+            {/* Movie poster and favorite heart */}
+            <div className="poster-container">
+              {movie.poster_path ? (
+                <img
+                  src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                  alt={movie.title}
+                />
+              ) : (
+                <div className="poster-placeholder">
+                  No poster available
+                </div>
+              )}
+
+              <div className="favorite-button">
+                <FavoriteButton movie={movie} />
               </div>
-            )}
+            </div>
 
             <div className="movie-info">
               <h3>{movie.title}</h3>

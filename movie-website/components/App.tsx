@@ -1,3 +1,4 @@
+
 "use client";
 
 import { FirebaseError } from "firebase/app";
@@ -9,11 +10,23 @@ import Heading from "./Heading";
 import Input from "./Input";
 import PasswordInput from "./Passinput";
 import SocialButton from "./socialmediabutton";
+
 import { useRouter } from "next/navigation";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  GoogleAuthProvider,
+  signInWithPopup,
+} from "firebase/auth";
+
 import { auth } from "@/lib/firebase";
 
+// ==============================
 // LOGIN PAGE
+// ==============================
+
 export function Login() {
   const router = useRouter();
 
@@ -28,34 +41,57 @@ export function Login() {
     setEmailError("");
   }
 
-  
-async function handleLogin(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
+  // EMAIL AND PASSWORD LOGIN
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-  setMessage("");
-  setEmailError("");
+    setMessage("");
+    setEmailError("");
 
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      email.trim(),
-      password
-    );
-
-    router.replace("/");
-  } catch (error) {
-    if (error instanceof FirebaseError) {
-      setEmailError(
-        error.code === "auth/invalid-credential"
-          ? "Incorrect email or password. Please try again."
-          : `Login failed: ${error.code}`
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
       );
-    } else {
-      setEmailError("Something went wrong. Please try again.");
+
+      // Go to the movie website after successful login
+      router.replace("/home");
+
+    } catch (error) {
+      if (error instanceof FirebaseError) {
+        setEmailError(
+          error.code === "auth/invalid-credential"
+            ? "Incorrect email or password. Please try again."
+            : `Login failed: ${error.code}`
+        );
+      } else {
+        setEmailError("Something went wrong. Please try again.");
+      }
     }
   }
-}
 
+  // GOOGLE LOGIN
+  async function handleGoogleLogin() {
+    setMessage("");
+    setEmailError("");
+
+    try {
+      const provider = new GoogleAuthProvider();
+
+      await signInWithPopup(auth, provider);
+
+      // Go to the movie website after Google login
+      router.replace("/home");
+
+    } catch (error) {
+      if (error instanceof FirebaseError) {
+        setEmailError(`Google login failed: ${error.code}`);
+      } else {
+        setEmailError("Google login failed. Please try again.");
+      }
+    }
+  }
 
   return (
     <main className="page-shell">
@@ -86,12 +122,6 @@ async function handleLogin(event: FormEvent<HTMLFormElement>) {
               onChange={(e) => handleEmailChange(e.target.value)}
               required
             />
-
-            {emailError && (
-              <p className="input-error" role="alert">
-                {emailError}
-              </p>
-            )}
           </FormGroup>
 
           {/* PASSWORD LABEL */}
@@ -116,8 +146,16 @@ async function handleLogin(event: FormEvent<HTMLFormElement>) {
             onChange={(value) => {
               setPassword(value);
               setMessage("");
+              setEmailError("");
             }}
           />
+
+          {/* ERROR MESSAGE */}
+          {emailError && (
+            <p className="input-error" role="alert">
+              {emailError}
+            </p>
+          )}
 
           {/* SUCCESS MESSAGE */}
           {message && (
@@ -127,7 +165,7 @@ async function handleLogin(event: FormEvent<HTMLFormElement>) {
           )}
 
           {/* LOGIN BUTTON */}
-          <Button  type="submit">
+          <Button type="submit">
             Login
           </Button>
 
@@ -139,9 +177,11 @@ async function handleLogin(event: FormEvent<HTMLFormElement>) {
         </div>
 
         {/* SOCIAL LOGIN */}
-        <div className="social-stack">
-
-          <SocialButton provider="google"  >
+       <div className="social-stack">
+          <SocialButton
+            provider="google"
+            onClick={handleGoogleLogin}
+            >
             Continue with Google
           </SocialButton>
 
@@ -163,9 +203,13 @@ async function handleLogin(event: FormEvent<HTMLFormElement>) {
 }
 
 
+// ==============================
 // SIGNUP PAGE
+// ==============================
+
 export function Signup() {
   const router = useRouter();
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [dob, setDob] = useState("");
@@ -173,61 +217,65 @@ export function Signup() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
 
- 
-async function handleSignup(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  setMessage("");
+  // CREATE ACCOUNT
+  async function handleSignup(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-  if (password !== confirmPassword) {
-    setMessage("Passwords must match.");
-    return;
-  }
+    setMessage("");
 
-  if (password.length < 8) {
-    setMessage("Password must contain at least 8 characters.");
-    return;
-  }
+    if (password !== confirmPassword) {
+      setMessage("Passwords must match.");
+      return;
+    }
 
-  try {
-    const cred = await createUserWithEmailAndPassword(
-      auth,
-      email.trim(),
-      password
-    );
+    if (password.length < 8) {
+      setMessage("Password must contain at least 8 characters.");
+      return;
+    }
 
-    await updateProfile(cred.user, {
-      displayName: fullName,
-    });
+    try {
+      const cred = await createUserWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      );
 
-    router.replace("/");
-  } catch (error) {
-    if (error instanceof FirebaseError) {
-      switch (error.code) {
-        case "auth/email-already-in-use":
-          setMessage("This email already has an account. Please log in.");
-          break;
+      await updateProfile(cred.user, {
+        displayName: fullName,
+      });
 
-        case "auth/weak-password":
-          setMessage("Please choose a stronger password.");
-          break;
+      // Go to the movie website after successful signup
+      router.replace("/home");
 
-        case "auth/invalid-email":
-          setMessage("Please enter a valid email address.");
-          break;
+    } catch (error) {
+      if (error instanceof FirebaseError) {
+        switch (error.code) {
+          case "auth/email-already-in-use":
+            setMessage("This email already has an account. Please log in.");
+            break;
 
-        case "auth/operation-not-allowed":
-          setMessage("Email and password authentication is not enabled in Firebase.");
-          break;
+          case "auth/weak-password":
+            setMessage("Please choose a stronger password.");
+            break;
 
-        default:
-          setMessage(`Firebase error: ${error.code}`);
+          case "auth/invalid-email":
+            setMessage("Please enter a valid email address.");
+            break;
+
+          case "auth/operation-not-allowed":
+            setMessage(
+              "Email and password authentication is not enabled in Firebase."
+            );
+            break;
+
+          default:
+            setMessage(`Firebase error: ${error.code}`);
+        }
+      } else {
+        setMessage("Something went wrong. Please try again.");
       }
-    } else {
-      setMessage("Something went wrong. Please try again.");
     }
   }
-}
-
 
   return (
     <main className="page-shell">
@@ -309,7 +357,7 @@ async function handleSignup(event: FormEvent<HTMLFormElement>) {
 
           {/* SAVE BUTTON */}
           <Button type="submit">
-            Save
+            Create Account
           </Button>
 
         </form>

@@ -2,6 +2,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 import {
   Home,
@@ -18,10 +23,10 @@ import {
 } from "lucide-react";
 
 const mainLinks = [
-  { name: "Home", icon: Home, href: "#trending" },
+  { name: "Home", icon: Home, href: "/home" },
   { name: "Explore", icon: Compass, href: "#recommendations" },
   { name: "Genres", icon: Layers, href: "#recommendations" },
-  { name: "Favourites", icon: Bookmark, href: "#recommendations" },
+  { name: "Favourites", icon: Bookmark, href: "/favorites" },
 ];
 
 const libraryLinks = [
@@ -32,6 +37,24 @@ const libraryLinks = [
 ];
 
 function Sidebar() {
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    try {
+      setLoggingOut(true);
+
+      // Sign out the current Firebase user
+      await signOut(auth);
+
+      // Redirect to login page
+      router.replace("/login");
+    } catch (error) {
+      console.error("Logout error:", error);
+      setLoggingOut(false);
+    }
+  }
+
   return (
     <aside className="sidebar">
       <div className="logo">
@@ -83,9 +106,14 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-bottom">
-        <button className="nav-link logout-button" type="button">
+        <button
+          className="nav-link logout-button"
+          type="button"
+          onClick={handleLogout}
+          disabled={loggingOut}
+        >
           <LogOut size={18} />
-          <span>Logout</span>
+          <span>{loggingOut ? "Logging out..." : "Logout"}</span>
         </button>
       </div>
     </aside>

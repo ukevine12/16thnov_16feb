@@ -8,18 +8,21 @@ interface HeaderProps {
   onSearch?: (query: string) => void;
 }
 
-function Header({ onSearch }: HeaderProps) {
+export default function Header({ onSearch }: HeaderProps) {
   const [search, setSearch] = useState("");
 
   function handleSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    onSearch?.(search);
+
+    const query = search.trim();
+
+    if (!query) return;
+
+    onSearch?.(query);
   }
 
   return (
     <header className="header">
-
-      {/* Search bar */}
       <form className="search-container" onSubmit={handleSearch}>
         <Search size={20} />
 
@@ -35,9 +38,7 @@ function Header({ onSearch }: HeaderProps) {
         </button>
       </form>
 
-      {/* Right side */}
       <div className="header-actions">
-
         <button className="notification-button" type="button">
           <Bell size={21} />
           <span className="notification-dot"></span>
@@ -51,11 +52,7 @@ function Header({ onSearch }: HeaderProps) {
             <span className="profile-role">Movie Lover</span>
           </div>
         </div>
-
       </div>
-
     </header>
   );
 }
-
-export default Header;
