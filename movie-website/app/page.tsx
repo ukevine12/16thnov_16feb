@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
+import ProtectedRoute from "@/components/ProtectedRoute";
 import Sidebar from "@/components/Sidebar";
 import Header from "@/components/Header";
 import ContinueWatching from "@/components/ContinueWatching";
@@ -10,7 +10,7 @@ import MovieRecommendations from "@/components/MovieRecommendations";
 import Hero from "@/components/Hero";
 import type { Movie } from "@/types/movie";
 
-function Home() {
+export default function Home() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -26,7 +26,6 @@ function Home() {
 
         const data: Movie[] = await response.json();
         setMovies(data);
-
       } catch (error) {
         console.error("Error loading movies:", error);
       } finally {
@@ -38,24 +37,23 @@ function Home() {
   }, []);
 
   return (
-    <div className="dashboard">
-      <Sidebar />
+    <ProtectedRoute>
+      <div className="dashboard">
+        <Sidebar />
 
-      <main className="main-content">
-        <Header />
+        <main className="main-content">
+          <Header />
 
-       <Hero movies={movies} />
+          <Hero movies={movies} />
 
-        <ContinueWatching
-          movies={movies}
-          loading={loading}
-        />
+          <ContinueWatching
+            movies={movies}
+            loading={loading}
+          />
 
-        <MovieRecommendations movies={movies} />
-
-      </main>
-    </div>
+          <MovieRecommendations movies={movies} />
+        </main>
+      </div>
+    </ProtectedRoute>
   );
 }
-
-export default Home;
