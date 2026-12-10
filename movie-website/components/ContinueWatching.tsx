@@ -1,5 +1,8 @@
 
 import type { Movie, ContinueWatchingMovie } from "@/types/movie";
+// import FavoriteButton from "@/components/FavoriteButton";
+// import MovieCard from "@/components/moviecards";
+
 
 interface ContinueWatchingProps {
   movies: Movie[];
@@ -64,6 +67,7 @@ export default function ContinueWatching({
               </div>
             </div>
           ))}
+          
         </div>
       )}
     </section>

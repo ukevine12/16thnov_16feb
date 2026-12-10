@@ -741,7 +741,7 @@ a {
   top: 10px;
   right: 10px;
   z-index: 5;
-
+  color: white;
   background: transparent;
   border: none;
   padding: 0;
@@ -750,3 +750,32 @@ a {
   align-items: center;
   justify-content: center;
 }
+.favorite-heart {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-heart:disabled {
+  cursor: not-allowed;
+}
+.tmdb-movie-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tmdb-movie-card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.2s ease;
+}
+
+.poster-container {
+  position: relative;
+}
+

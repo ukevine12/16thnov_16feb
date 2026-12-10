@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import Sidebar from "@/components/Sidebar";
 import Header from "@/components/Header";
@@ -12,6 +12,7 @@ import FavoriteButton from "@/components/FavoriteButton";
 import type { Movie } from "@/types/movie";
 
 export default function Home() {
+  const router = useRouter();
   const [movies, setMovies] = useState<Movie[]>([]);
   const [searchResults, setSearchResults] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,6 +41,42 @@ export default function Home() {
 
     fetchMovies();
   }, []);
+
+  // Navigate to /watch/[id] when any movie in Hero, ContinueWatching, or MovieRecommendations is clicked
+  function handleMovieSectionClick(e: React.MouseEvent<HTMLDivElement>) {
+    const target = e.target as HTMLElement;
+    if (target.closest(".favorite-button")) return;
+
+    const card = target.closest(
+      ".movie-card, .hero, [class*='card'], [class*='movie'], [class*='slide']"
+    ) as HTMLElement | null;
+    const scope = card || target;
+
+    const img =
+      target.tagName === "IMG"
+        ? (target as HTMLImageElement)
+        : scope.querySelector("img");
+
+    if (img?.src) {
+      const matched = movies.find(
+        (m) =>
+          (m.poster_path && img.src.includes(m.poster_path)) ||
+          (m.backdrop_path && img.src.includes(m.backdrop_path))
+      );
+      if (matched) {
+        router.push(`/watch/${matched.id}`);
+        return;
+      }
+    }
+
+    const text = (scope.textContent || "").toLowerCase();
+    const matchedByTitle = movies.find(
+      (m) => m.title && text.includes(m.title.toLowerCase())
+    );
+    if (matchedByTitle) {
+      router.push(`/watch/${matchedByTitle.id}`);
+    }
+  }
 
   // Search for movies
   async function handleSearch(query: string) {
@@ -97,7 +134,12 @@ export default function Home() {
               ) : (
                 <div className="movie-list">
                   {searchResults.map((movie) => (
-                    <div className="movie-card" key={movie.id}>
+                    <div
+                      className="movie-card"
+                      key={movie.id}
+                      onClick={() => router.push(`/watch/${movie.id}`)}
+                      style={{ cursor: "pointer" }}
+                    >
                       <div className="poster-container">
                         {movie.poster_path ? (
                           <img
@@ -110,7 +152,10 @@ export default function Home() {
                           </div>
                         )}
 
-                        <div className="favorite-button">
+                        <div
+                          className="favorite-button"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <FavoriteButton movie={movie} />
                         </div>
                       </div>
@@ -136,16 +181,11 @@ export default function Home() {
               )}
             </section>
           ) : (
-            <>
+            <div onClick={handleMovieSectionClick} style={{ cursor: "pointer" }}>
               <Hero movies={movies} />
-
-              <ContinueWatching
-                movies={movies}
-                loading={loading}
-              />
-
+              <ContinueWatching movies={movies} loading={loading} />
               <MovieRecommendations movies={movies} />
-            </>
+            </div>
           )}
         </main>
       </div>

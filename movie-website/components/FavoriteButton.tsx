@@ -28,7 +28,6 @@ export default function FavoriteButton({
   const [isFavorite, setIsFavorite] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  // Check whether this movie is already in favorites
   useEffect(() => {
     if (!user) {
       setIsFavorite(false);
@@ -56,10 +55,11 @@ export default function FavoriteButton({
     return () => unsubscribe();
   }, [user, movie.id]);
 
-  // Add or remove a movie
   async function handleFavorite() {
     if (!user || saving) return;
 
+    const previousState = isFavorite;
+    setIsFavorite(!previousState);
     setSaving(true);
 
     const favoriteRef = doc(
@@ -71,48 +71,44 @@ export default function FavoriteButton({
     );
 
     try {
-      if (isFavorite) {
+      if (previousState) {
         await deleteDoc(favoriteRef);
-        setIsFavorite(false);
       } else {
         await setDoc(favoriteRef, {
           ...movie,
           addedAt: serverTimestamp(),
         });
-
-        setIsFavorite(true);
       }
     } catch (error) {
       console.error("Favorite error:", error);
+      setIsFavorite(previousState);
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <div className="favorite-wrapper">
-      <button
-        type="button"
-        onClick={handleFavorite}
-        disabled={saving || loading}
-        aria-label={
-          isFavorite ? "Remove favorite" : "Add favorite"
+    <button
+      type="button"
+      onClick={handleFavorite}
+      disabled={saving || loading || !user}
+      aria-label={
+        isFavorite ? "Remove favorite" : "Add favorite"
+      }
+      title={
+        isFavorite ? "Remove from favorites" : "Add to favorites"
+      }
+      className="favorite-heart"
+    >
+      <Heart
+        size={27}
+        strokeWidth={2.5}
+        className={
+          isFavorite
+            ? "fill-red-500 text-red-500"
+            : "fill-transparent text-white"
         }
-        title={
-          isFavorite ? "Remove from favorites" : "Add to favorites"
-        }
-        className="favorite-heart"
-      >
-        <Heart
-          size={27}
-          strokeWidth={2.5}
-          className={
-            isFavorite
-              ? "fill-red-500 text-red-500"
-              : "text-white"
-          }
-        />
-      </button>
-    </div>
+      />
+    </button>
   );
 }
