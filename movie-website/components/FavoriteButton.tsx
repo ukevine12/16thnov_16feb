@@ -103,12 +103,9 @@ export default function FavoriteButton({
       <Heart
         size={27}
         strokeWidth={2.5}
-        className={
-          isFavorite
-            ? "fill-red-500 text-red-500"
-            : "fill-transparent text-white"
-        }
-      />
+        className={`favorite-icon ${isFavorite ? "is-favorite" : ""}`}
+        />
+    
     </button>
   );
 }
