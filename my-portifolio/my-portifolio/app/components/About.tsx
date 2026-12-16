@@ -3,11 +3,13 @@ import Image from "next/image";
 import { Download } from "lucide-react";
 
 const skills = [
-  { name: "Figma", percentage: 100, symbol: "F" },
-  { name: "Adobe XD", percentage: 100, symbol: "Xd" },
-  { name: "Adobe Photoshop", percentage: 85, symbol: "Ps" },
-  { name: "Adobe Illustrator", percentage: 60, symbol: "Ai" },
-  { name: "Adobe Premiere", percentage: 70, symbol: "Pr" },
+  { name: "SQL", percentage: 80, symbol: "SQL" },
+  { name: "PHP", percentage: 50, symbol: "PHP" },
+  { name: "Big Data", percentage: 85, symbol: "BD" },
+  { name: "Python", percentage: 80, symbol: "PY" },
+  { name: "Java", percentage: 70, symbol: "JV" },
+  {name: "C programming", percentage: 100, symbol: "C" },
+  {name: "Figma", percentage: 70, symbol: "F" },
 ];
 
 export default function About() {
@@ -27,7 +29,7 @@ export default function About() {
 
           <div className="about-image">
             <Image
-              src="/profile.png"
+              src="/keviphot.png"
               alt="My profile"
               fill
               className="about-profile"
@@ -58,7 +60,7 @@ export default function About() {
               for perfection.
             </p>
 
-            <a href="/cv.pdf" download className="about-download">
+            <a href="/Umuhire_Kevine_CV.pdf" download className="about-download">
               <Download size={14} />
               Download CV
             </a>

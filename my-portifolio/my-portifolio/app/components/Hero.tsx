@@ -1,10 +1,6 @@
 
 import Image from "next/image";
-import {
-  Instagram,
-  Linkedin,
-  Dribbble,
-} from "lucide-brands";
+import {Instagram,Linkedin,Dribbble} from "lucide-brands";
 
 export default function Hero() {
   return (
@@ -16,7 +12,7 @@ export default function Hero() {
 
         <h2>Kevine Umuhire</h2>
 
-        <h1>Software Developer | React.js & 
+        <h1>Software Developer, React.js & 
           Data Analytics</h1>
 
         <div className="social-links">
@@ -38,12 +34,12 @@ export default function Hero() {
         </div>
 
         <div className="hero-buttons">
-          <a href="#contact" className="primary-btn">
+          <a href="#Contact" className="primary-btn">
             Hire Me
           </a>
 
           <a
-            href="/cv.pdf"
+            href="/Umuhire_Kevine_CV.pdf"
             download
             className="secondary-btn"
           >
@@ -57,11 +53,11 @@ export default function Hero() {
             <p>Experiences</p>
           </div>
            <div className="one">
-            <h2>20+</h2>
+            <h2>6+</h2>
             <p>Project done</p>
           </div>
            <div className="one">
-            <h2>80+</h2>
+            <h2>6+</h2>
             <p>Happy Clients</p>
           </div>
 
@@ -73,7 +69,7 @@ export default function Hero() {
         <div className="image-circle"></div>
 
         <Image
-          src="/profile.png"
+          src="/keviphot.png"
           alt="Profile portrait"
           fill
           priority

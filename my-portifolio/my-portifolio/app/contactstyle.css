@@ -1,0 +1,211 @@
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-section {
+  width: 100%;
+  background: #101010;
+  padding: 65px 5% 75px;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* CONTACT HEADING */
+
+.contact-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.contact-heading h2 {
+  color: #ffffff;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.contact-heading p {
+  color: #777777;
+  font-size: clamp(14px, 1.5vw, 23px);
+  font-weight: 400;
+}
+
+/* FORM LAYOUT */
+
+.contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 35px;
+}
+
+/* INPUTS AND SELECT */
+
+.contact-fields input,
+.contact-fields select,
+.contact-fields textarea {
+  width: 100%;
+  background: #1c1c1c;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 20px 25px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  outline: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.contact-fields input,
+.contact-fields select {
+  height: 68px;
+}
+
+.contact-fields input::placeholder,
+.contact-fields textarea::placeholder {
+  color: #999999;
+}
+
+.contact-fields select {
+  color: #999999;
+  cursor: pointer;
+}
+
+.contact-fields select:valid {
+  color: #ffffff;
+}
+
+.contact-fields select option {
+  background: #1c1c1c;
+  color: #ffffff;
+}
+
+/* TEXT AREA */
+
+.contact-fields textarea {
+  min-height: 200px;
+  resize: vertical;
+  grid-column: 2;
+  grid-row: 3 / span 2;
+}
+
+/* INPUT FOCUS */
+
+.contact-fields input:focus,
+.contact-fields select:focus,
+.contact-fields textarea:focus {
+  border-color: #ff7100;
+  background: #202020;
+}
+
+/* SEND BUTTON */
+
+.contact-submit {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 35px;
+}
+
+.contact-submit button {
+  min-width: 160px;
+  padding: 15px 35px;
+  background: transparent;
+  border: 2px solid #999999;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-submit button:hover {
+  background: linear-gradient(90deg, #ff7100, #ed5700);
+  border-color: #ff7100;
+  transform: translateY(-3px);
+}
+
+.contact-message {
+  color: #ff9a42;
+  text-align: right;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 55px 5%;
+  }
+
+  .contact-heading {
+    margin-bottom: 40px;
+  }
+
+  .contact-fields {
+    gap: 20px;
+  }
+
+  .contact-fields input,
+  .contact-fields select,
+  .contact-fields textarea {
+    font-size: 15px;
+    padding: 17px;
+  }
+
+  .contact-fields input,
+  .contact-fields select {
+    height: 60px;
+  }
+
+  .contact-fields textarea {
+    min-height: 180px;
+  }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 45px 5%;
+  }
+
+  .contact-heading {
+    margin-bottom: 35px;
+  }
+
+  .contact-heading h2 {
+    font-size: 30px;
+  }
+
+  .contact-heading p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .contact-fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .contact-fields textarea {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 160px;
+  }
+
+  .contact-submit {
+    margin-top: 25px;
+  }
+
+  .contact-submit button {
+    width: 100%;
+    min-width: 0;
+  }
+}

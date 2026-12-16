@@ -5,7 +5,7 @@ const services = [
   {
     title: "App Design",
     description:
-      "Lorem ipsum dolor sit amet. Imperdiet Lorem ipsum dolor sit amet consectetur",
+      "Designing clean, intuitive mobile apps with seamless user experiences.",
   },
   {
     title: "Web Design",
@@ -28,9 +28,9 @@ const services = [
       "Building interactive prototypes to demonstrate digital product ideas.",
   },
   {
-    title: "Video Editing",
+    title: "Data Analytics",
     description:
-      "Editing and creating engaging videos using modern editing tools.",
+      "Turning raw data into actionable insights for smarter business decisions.",
   },
 ];
 
