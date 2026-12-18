@@ -1,98 +1,172 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { useTheme } from "@/hooks/use-theme";
+import { Link, router } from "expo-router";
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+const assignments = [
+  { title: "Assignment 1", description: "Personal Introduction", route: "/assignment1", icon: "01" },
+  { title: "Assignment 2", description: "Student Directory", route: "/assignment2", icon: "02" },
+  { title: "Assignment 3", description: "Expense Calculator", route: "/assignment3", icon: "03" },
+  { title: "Assignment 4", description: "Task Manager", route: "/assignment4", icon: "04" },
+  { title: "Assignment 5", description: "Registration Form", route: "/assignment5", icon: "05" },
+  { title: "Assignment 6", description: "Weather Interface", route: "/assignment6", icon: "06" },
+  { title: "Assignment 7", description: "Shopping Application", route: "/assignment7", icon: "07" },
+];
 
 export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+  const theme = useTheme();
+  const { width } = useWindowDimensions();
 
-        <ThemedText type="code" style={styles.code}>
-          get started
+  const horizontalPadding = 20;
+  const gap = 14;
+  const cardWidth = (width - horizontalPadding * 2 - gap) / 2;
+
+  return (
+    <ThemedView style={[styles.screen, {backgroundColor: theme.background}]}>
+      <ScrollView
+        style={{backgroundColor: theme.background}}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        <ThemedText type="title" style={styles.heading}>
+          React Native Assignments
         </ThemedText>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <ThemedText style={styles.subtitle}>
+          Click one to view the content
+        </ThemedText>
+        <Pressable
+            onPress={() => router.push("/settings")}
+            style={[
+            styles.settingsButton,
+            { backgroundColor: theme.accent },
+           ]}
+        >
+          <ThemedText style={styles.settingsButtonText}>
+            ⚙ Settings
+          </ThemedText>
+        </Pressable>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
+        <View style={styles.grid}>
+          {assignments.map((item) => (
+            <Link
+              key={item.route}
+              href={item.route as any}
+              style={{ width: cardWidth, textDecorationLine: "none" }}
+            >
+              <View
+                style={[
+                  styles.card,
+                  {
+                    width: cardWidth,
+                    height: cardWidth,
+                    backgroundColor: theme.backgroundElement,
+                    borderColor: theme.backgroundSelected,
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    styles.numberBox,
+                    { backgroundColor: theme.accent },
+                  ]}
+                >
+                  <ThemedText style={styles.number}>
+                    {item.icon}
+                  </ThemedText>
+                </View>
+
+                <ThemedText type="subtitle" style={styles.cardTitle}>
+                  {item.title}
+                </ThemedText>
+
+                <ThemedText style={styles.description}>
+                  {item.description}
+                </ThemedText>
+
+                <ThemedText
+                  style={[styles.open, { color: theme.accent }]}
+                >
+                  Open assignment →
+                </ThemedText>
+              </View>
+            </Link>
+          ))}
+        </View>
+      </ScrollView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
   container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    padding: 20,
+    paddingBottom: 30,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+  heading: {
+    fontSize: 26,
+    lineHeight: 34,
+    fontWeight: "bold",
+    marginTop: 20,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  subtitle: {
+    fontSize: 14,
+    marginTop: 8,
+    marginBottom: 22,
   },
-  title: {
-    textAlign: 'center',
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    rowGap: 14,
   },
-  code: {
-    textTransform: 'uppercase',
+  card: {
+    borderRadius: 16,
+    padding: 14,
+    borderWidth: 1,
+    justifyContent: "space-between",
+    elevation: 2,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  numberBox: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  number: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "bold",
+  },
+  cardTitle: {
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: "bold",
+  },
+  description: {
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  open: {
+    fontSize: 12,
+    fontWeight: "bold",
+  },
+    settingsButton: {
+    padding: 14,
+    borderRadius: 12,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+
+  settingsButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 15,
   },
 });
